@@ -130,6 +130,21 @@ period.addEventListener("change", render);
 city.addEventListener("change", render);
 for (const [name, bio] of portraits) {
   const card = element("article", "", "person");
+  const photo = portraitPhotos[name];
+  if (photo) {
+    const frame = element("figure", "", "portrait");
+    const image = element("img");
+    image.src = photo.image;
+    image.alt = photo.caption || name;
+    image.loading = "lazy";
+    image.width = 480;
+    image.height = 320;
+    const caption = element("figcaption");
+    if (photo.caption) caption.append(photo.caption + " · ");
+    caption.append(sourceLink("منبع عکس", photo.source));
+    frame.append(image, caption);
+    card.append(frame);
+  }
   const button = element("a", "رویدادهای مرتبط");
   button.href = "#explore";
   button.addEventListener("click", () => {
