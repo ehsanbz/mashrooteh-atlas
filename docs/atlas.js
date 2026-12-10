@@ -88,8 +88,8 @@ function showDetail(event) {
     element("p", event.people), sourceLink("منبع تاریخی", event.source));
   const episode = podcastEpisodes[event.episode - 1];
   if (episode) {
-    const row = element("p");
-    row.append(sourceLink(`قسمت مرتبط · ${episode.title}`, episode.url));
+    const row = element("details");
+    row.append(element("summary", "ارجاع شنیداری"), sourceLink(episode.title, episode.url));
     detail.append(row);
   }
   const link = new URL(location.href);

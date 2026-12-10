@@ -3,30 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="اطلس تعاملی انقلاب مشروطهٔ ایران و راهنمای شنیدن پادکست ماجرای مشروطه">
-<title>اطلس ماجرای مشروطه</title>
+<meta name="description" content="روایتی مستند و تعاملی از تاریخ مشروطه‌خواهی ایران، با اسناد تاریخی، نوار زمان، نقشه و شبکهٔ شخصیت‌ها">
+<title>اطلس تاریخ مشروطهٔ ایران</title>
 <link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="history.css">
 <script src="episodes.js" defer></script>
 <script src="portraits.js" defer></script>
 <script src="atlas.js" defer></script>
+<script src="history-data.js" defer></script>
+<script src="history.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#explore">رفتن به اطلس</a>
-<header><div class="wrap bar"><a class="brand" href="#">اطلس مشروطه</a><nav aria-label="بخش‌ها"><a href="#explore">نقشه و خط زمان</a><a href="#people">چهره‌ها</a><a href="podcast.html">نمایهٔ پادکست</a><a href="#sources">منابع</a></nav></div></header>
+<header><div class="wrap bar"><a class="brand" href="./">اطلس مشروطه</a><nav aria-label="بخش‌ها"><a href="#story">روایت تاریخی</a><a href="#timeline">نوار زمان</a><a href="#relations">شبکهٔ شخصیت‌ها</a><a href="#explore">نقشه</a><a href="history-index.html">نمایهٔ تاریخی</a><a href="#sources">اسناد و منابع</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap opening">
-<div><p class="eyebrow">ایران در روزگار قاجار</p><h1>اطلس ماجرای مشروطه</h1><p class="intro">چهره‌ها و رویدادهای روایت پادکست را قسمت‌به‌قسمت مرور کنید، یا مسیر انقلاب را از اعتراض‌های تهران تا مجلس دوم روی نقشه دنبال کنید.</p><div class="hero-actions"><a class="action" href="podcast.html">نمایهٔ پادکست</a><a class="hero-link" href="#explore">نقشه و خط زمان</a></div></div>
+<div><p class="eyebrow">تاریخ مشروطه‌خواهی در ایران</p><h1>اطلس مشروطه</h1><p class="intro">از تجربه‌های اصلاح در روزگار قاجار تا مجلس، استبداد صغیر و بازگشت مشروطه. روایت را با اسناد دوره بخوانید و مسیر رویدادها، شهرها و شخصیت‌ها را دنبال کنید.</p><div class="hero-actions"><a class="action" href="#story">خواندن روایت</a><a class="hero-link" href="#timeline">کاوش در نوار زمان</a></div></div>
 <figure class="archive"><a href="https://commons.wikimedia.org/wiki/File:Parliamenttehran1906.jpg"><img src="assets/majles.jpg" alt="عکس تاریخی گردهمایی در مجلس تهران"></a><figcaption>مجلس تهران، ۱۹۰۶ · ویکی‌مدیا کامنز</figcaption></figure>
 </div></section>
+<section class="wrap section" id="story">
+<div class="section-lead"><div><h2>روایت تاریخی</h2><p>از خواست حکومت قانون تا کشاکش بر سر اختیار مجلس و دولت.</p></div><a href="history-index.html">جست‌وجو در نمایهٔ تاریخی</a></div>
+<div id="story-navigation" class="chapter-nav" aria-label="فصل‌های روایت"></div>
+<article id="story-chapter" class="story-chapter" aria-live="polite"></article>
+<noscript><p>برای جابه‌جایی میان فصل‌ها، جاوااسکریپت را فعال کنید. اسناد و پیوندهای منابع در پایین صفحه در دسترس‌اند.</p></noscript>
+</section>
+<section class="wrap section" id="timeline">
+<h2>نوار زمان</h2>
+<p>با انتخاب یک نقطه یا نوار، شرح رویداد یا دورهٔ فعالیت شخصیت را بخوانید.</p>
+<div class="history-controls"><div id="time-modes" class="toggle-group" aria-label="نوع نوار زمان"><button type="button" data-mode="events" aria-pressed="true">رویدادها</button><button type="button" data-mode="people" aria-pressed="false">شخصیت‌ها</button></div><label>بازهٔ زمانی<select id="time-range"><option value="all">۱۸۴۴ تا ۱۹۲۱</option><option value="leadup">زمینه‌ها · ۱۸۴۴ تا ۱۹۰۴</option><option value="revolution" selected>انقلاب و مجالس اول و دوم · ۱۹۰۵ تا ۱۹۱۱</option><option value="aftermath">پیامدها · ۱۹۱۲ تا ۱۹۲۱</option></select></label></div>
+<p class="history-note" id="time-note"></p>
+<div id="time-scroll" class="time-scroll" tabindex="0" role="region" aria-label="خط زمانی با پیمایش افقی"><div id="time-chart"></div></div>
+<article class="history-detail" id="time-detail" aria-live="polite"></article>
+</section>
+<section class="wrap section" id="relations">
+<div class="section-lead"><div><h2>شبکهٔ شخصیت‌ها و خاندان‌ها</h2><p>یک شخصیت را انتخاب کنید تا پیوندهای نزدیکش را ببینید. معنی هر پیوند و مأخذ آن در کنار نمودار می‌آید.</p></div><a href="history-index.html?view=people#index">نمایهٔ شخصیت‌ها</a></div>
+<div class="history-controls"><label>نمایش<select id="network-mode"><option value="network">پیوندهای یک شخصیت</option><option value="qajar">شاخه‌ای از خاندان قاجار</option><option value="bakhtiari">خاندان حسینقلی‌خان ایلخانی</option></select></label><label id="network-person-label">شخصیت<select id="network-person"></select></label><label id="network-filter-label">نوع رابطه<select id="network-filter"><option value="">همهٔ روابط</option><option value="خویشاوندی">خویشاوندی</option><option value="همکاری">همکاری</option><option value="تقابل">تقابل</option><option value="جانشینی">جانشینی</option></select></label></div>
+<div class="network-layout"><div id="network-diagram" class="network-diagram"></div><article id="network-detail" class="history-detail" aria-live="polite"></article></div>
+</section>
 <section class="wrap section" id="explore">
-<h2>نقشه و خط زمان</h2>
+<h2>نقشهٔ رویدادها</h2>
 <div class="filters"><label>جست‌وجوی رویداد، شهر یا چهره<input id="search" type="search" placeholder="مثلاً ستارخان یا مجلس"></label><label>دوره<select id="period"><option value="">همهٔ دوره‌ها</option><option>از اعتراض تا مجلس</option><option>مجلس اول</option><option>استبداد صغیر</option><option>مجلس دوم</option></select></label><label>شهر<select id="city"><option value="">همهٔ شهرها</option></select></label></div>
 <div class="atlas"><div class="map-panel"><div class="map" id="map"><img src="assets/map.png" alt="" width="840" height="550"><div id="pins"></div></div><p class="map-note">موقعیت تقریبی شهرها بر پایهٔ جغرافیای امروز. برای دیدن رویدادهای هر شهر، آن را روی نقشه انتخاب کنید.</p><article id="detail" class="detail" aria-live="polite"></article></div><div class="timeline"><p id="count" aria-live="polite"></p><ol id="events"></ol></div></div>
 <noscript><p>برای استفاده از نقشه و خط زمان، جاوااسکریپت را فعال کنید. بخش منابع در پایین صفحه در دسترس است.</p></noscript>
 </section>
-<section class="wrap section" id="people"><h2>چهره‌ها</h2><p><a href="podcast.html?view=people#index">نمایهٔ شخصیت‌های پادکست و ارجاع‌های زمان‌دار</a></p><div class="people" id="portraits"></div></section>
-<section class="wrap section" id="listen"><h2>پادکست ماجرای مشروطه</h2><p><a href="podcast.html?view=episodes#index">مرور وقایع و مباحث هر قسمت</a></p><label>جست‌وجوی قسمت<input id="episode-search" type="search" placeholder="نام یا شمارهٔ قسمت"></label><ul id="episodes" class="episodes"></ul></section>
-<section class="wrap section" id="sources"><h2>منابع</h2><ul><li><a href="https://www.iranicaonline.org/articles/constitutional-revolution-ii/">دانشنامهٔ ایرانیکا · رویدادهای انقلاب مشروطه</a></li><li><a href="https://www.iranicaonline.org/articles/constitutional-revolution-iii/">دانشنامهٔ ایرانیکا · قانون اساسی</a></li><li><a href="https://www.iranicaonline.org/articles/constitutional-revolution-iv/">دانشنامهٔ ایرانیکا · پیامدهای انقلاب مشروطه</a></li><li><a href="https://ignca.gov.in/Asi_data/11972.pdf">ادوارد براون · انقلاب ایران</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Parliamenttehran1906.jpg">عکس مجلس تهران · ویکی‌مدیا کامنز</a></li><li><a href="https://www.naturalearthdata.com/">دادهٔ جغرافیایی · Natural Earth</a></li></ul></section>
+<section class="wrap section" id="people"><h2>پروندهٔ چهره‌ها</h2><p><a href="history-index.html?view=people#index">جست‌وجو در نمایهٔ شخصیت‌ها</a></p><div class="people" id="portraits"></div></section>
+<section class="wrap section" id="sources"><h2>اسناد و منابع</h2><p>اسناد، آثار هم‌عصر و پژوهش‌ها در فصل‌ها و مدخل‌های مرتبط ارجاع دارند. نمونه‌های زیر محل رجوع را در نسخهٔ دیجیتال نشان می‌دهند.</p><div id="source-cards" class="source-cards"></div>
+<details class="secondary-source" id="listen"><summary>پادکست «ماجرای مشروطه» و نمایهٔ شنیداری</summary><p>روایت امیر خادم یکی از منابع تکمیلی اطلس است. نمایهٔ شنیداری، قسمت و زمان تقریبی بحث را پیدا می‌کند.</p><p><a href="history-index.html?view=episodes#index">مرور ارجاع‌های شنیداری</a></p><label>جست‌وجوی قسمت<input id="episode-search" type="search" placeholder="نام یا شمارهٔ قسمت"></label><ul id="episodes" class="episodes"></ul></details>
+<p class="history-note"><a href="https://commons.wikimedia.org/wiki/File:Parliamenttehran1906.jpg">مأخذ عکس مجلس</a> · <a href="https://www.naturalearthdata.com/">دادهٔ جغرافیایی Natural Earth</a></p></section>
 </main>
-<footer><div class="wrap">اطلس ماجرای مشروطه · راهنمای مستقل تاریخ و پادکست</div></footer>
+<footer><div class="wrap">اطلس تاریخ مشروطهٔ ایران · پروژهٔ مستقل پژوهشی</div></footer>
 </body></html>

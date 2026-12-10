@@ -11,14 +11,13 @@ const tabs = Object.fromEntries(["events","people","episodes"].map(mode => [mode
 const recordKinds = [...new Set(records.map(record => record.kind))];
 const personKinds = [...new Set(people.map(person => person.group))];
 const recordCounts = new Map(episodes.map(episode => [episode.number, records.filter(record => record.episode === episode.number)]));
-const numberOfSegments = episodes.reduce((sum, episode) => sum + episode.segments, 0);
 const parameters = new URLSearchParams(location.search);
 let mode = Object.hasOwn(tabs, parameters.get("view")) ? parameters.get("view") : "events";
 let player;
 let playerLabel;
 
 document.getElementById("coverage").textContent =
-  `${format.format(episodes.length)} فایل · ${format.format(records.length)} مدخل تاریخی و موضوعی · ${format.format(people.length)} شخصیت · ${format.format(numberOfSegments)} قطعهٔ زمان‌دار در رونوشت‌ها`;
+  `${format.format(records.length)} مدخل تاریخی و موضوعی · ${format.format(people.length)} شخصیت`;
 
 function node(tag, value, className) {
   const item = document.createElement(tag);
@@ -67,7 +66,7 @@ function playAt(host, episode, timestamp) {
 function episodeRef(episodeNumber, times = []) {
   const episode = byEpisode.get(episodeNumber);
   const row = node("div", "", "entries");
-  row.append(link(episode.title, episode.url));
+  row.append("ارجاع شنیداری · ", link(episode.title, episode.url));
   if (times.length) {
     row.append(" · زمان تقریبی");
     const markers = node("span", "", "timestamps");
@@ -90,8 +89,10 @@ function episodeRef(episodeNumber, times = []) {
 function eventCard(record) {
   const card = node("article", "", "catalog-card");
   card.id = record.id;
+  const listening = node("details");
+  listening.append(node("summary", "ارجاع شنیداری"), episodeRef(record.episode, record.times));
   card.append(node("span", `${record.kind} · ${record.period}`, "meta"), node("h3", record.title),
-    node("p", record.description), episodeRef(record.episode, record.times));
+    node("p", record.description), listening);
   if (record.people.length) {
     const related = node("p", "", "entries");
     record.people.forEach((id, index) => {
@@ -128,7 +129,7 @@ function personCard(person) {
   }
   card.append(node("span", person.group, "meta"), node("h3", person.name), node("p", person.description));
   const sources = node("details");
-  sources.append(node("summary", `ارجاع به ${format.format(person.refs.length)} قسمت`));
+  sources.append(node("summary", `${format.format(person.refs.length)} ارجاع شنیداری`));
   const refs = node("ul");
   for (const ref of person.refs) {
     const row = node("li");
