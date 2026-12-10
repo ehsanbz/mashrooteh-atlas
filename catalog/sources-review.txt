@@ -28,3 +28,67 @@ marling57|تلگراف‌های مارلینگ در بحران آذر|Cd. 4581،
 loansQdl|یادداشت دیپلماتیک دربارهٔ وقایع ایران|پروندهٔ مذاکرات وام و روابط بریتانیا و روسیه|https://www.qdl.qa/en/archive/81055/vdc_100027916511.0x00002f
 burgar|پل ویکتور بُرُگار، اصول اقتصاد سیاسی|چاپ هشتم، برای شناسایی عنوان و مؤلف|https://www.hachettebnf.fr/livre/elements-deconomie-politique-usage-des-etudiants-en-droit-et-eleves-des-ecoles-de-commerce-8e/
 sayyah|خاطرات حاج سیاح، چاپ امیرکبیر ۱۳۴۶|صص ۵۳۵–۵۳۶، به روایت ارجاع امیر خادم در فایل بعدی در 02:00:17|-
+brArchive14|ادوارد براون، انقلاب ایران|صفحهٔ ۱۴ نسخهٔ PDF، عروةالوثقی، مناظره با رنان و سفرهای سید جمال|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=14
+brArchive15|ادوارد براون، انقلاب ایران|صفحهٔ ۱۵ نسخهٔ PDF، بست شاه‌عبدالعظیم و اخراج سید جمال|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=15
+brArchive25|ادوارد براون، انقلاب ایران|صفحهٔ ۲۵ نسخهٔ PDF، درآمد امتیاز تنباکو و آغاز انتشار قانون|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=25
+brArchive31|ادوارد براون، انقلاب ایران|صفحهٔ ۳۱ نسخهٔ PDF، مقایسهٔ رژی عثمانی و ایران و برآورد تجارت تنباکو|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=31
+brArchive54|ادوارد براون، انقلاب ایران|صفحهٔ ۵۴ نسخهٔ PDF، استقراض روسیه، عواید گمرک و استخدام مأموران بلژیکی|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=54
+brArchive57|ادوارد براون، انقلاب ایران|صفحهٔ ۵۷ نسخهٔ PDF، اعتراض به تعرفه و مکاتبهٔ مجتهدان با تبریز|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=57
+brArchive58|ادوارد براون، انقلاب ایران|صفحهٔ ۵۸ نسخهٔ PDF، مرگ حکیم‌الملک در رشت و استعفای امین‌السلطان|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=58
+brArchive59|ادوارد براون، انقلاب ایران|صفحهٔ ۵۹ نسخهٔ PDF، نارضایتی از گمرک و تدارک سفر شاه؛ اعتراض بازرگانان به دولت و مأموران گمرک|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=59
+brArchive61|ادوارد براون، انقلاب ایران|صفحهٔ ۶۱ نسخهٔ PDF، بازداشت رشدیه و وضعیت تهران|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=61
+brArchive63|ادوارد براون، انقلاب ایران|صفحهٔ ۶۳ نسخهٔ PDF، کشته شدن طلبه، عزیمت علما و اجتماع معترضان|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=63
+brArchive64|ادوارد براون، انقلاب ایران|صفحهٔ ۶۴ نسخهٔ PDF، اثر پیروزی ژاپن بر نگاه به اصلاحات|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=64
+brArchive65|ادوارد براون، انقلاب ایران|صفحهٔ ۶۵ نسخهٔ PDF، واکنش تبریز و رشت، بست در کنسولگری رشت و انتخاب جمشید به نمایندگی زرتشتیان|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=65
+brArchive69|ادوارد براون، انقلاب ایران|صفحهٔ ۶۹ نسخهٔ PDF، تاج‌گذاری محمدعلی‌شاه و اختلاف با مجلس|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=69
+brArchive70|ادوارد براون، انقلاب ایران|صفحهٔ ۷۰ نسخهٔ PDF، تعیین هزینهٔ دربار در برنامهٔ مجلس|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=70
+brArchive71|ادوارد براون، انقلاب ایران|صفحهٔ ۷۱ نسخهٔ PDF، تدارک بازگشت امین‌السلطان به صدارت|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=71
+brArchive75|ادوارد براون، انقلاب ایران|صفحهٔ ۷۵ نسخهٔ PDF، ناآرامی انزلی و ورود نیروهای عثمانی؛ شرح بست شیخ فضل‌الله و تشکیل انجمن در شاه‌عبدالعظیم|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=75
+brArchive82|ادوارد براون، انقلاب ایران|صفحهٔ ۸۲ نسخهٔ PDF، احضار کابینه به دربار و حبس ناصرالملک|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=82
+brArchive87|ادوارد براون، انقلاب ایران|صفحهٔ ۸۷ نسخهٔ PDF، تأثیر انقلاب روسیه بر سیاست آن دولت|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=87
+brArchive34|ادوارد براون، انقلاب ایران|صفحهٔ ۳۴ نسخهٔ PDF، تحریم، فشار بر آشتیانی و شمار کشته‌ها و زخمی‌های تیراندازی|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=34
+brArchive60|ادوارد براون، انقلاب ایران|صفحهٔ ۶۰ نسخهٔ PDF، بازگشت مهاجران و وعدهٔ اجرای عدالتخانه|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=60
+brArchive76|ادوارد براون، انقلاب ایران|صفحهٔ ۷۶ نسخهٔ PDF، موقعیت سیاسی اتابک و شرح تیراندازی و شناسایی ضارب|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=76
+brArchive97|ادوارد براون، انقلاب ایران|صفحهٔ ۹۷ نسخهٔ PDF، پیشروی به سوی ساوجبلاغ و استعفای احتشام‌السلطنه|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=97
+brArchive143|ادوارد براون، انقلاب ایران|صفحهٔ ۱۴۳ نسخهٔ PDF، تجدید سازمان ضرب سکه در دورهٔ ناصری، در شرح احوال سپهدار|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=143
+macArchive21|دنیس مک‌ایون، منابع تاریخ و تعالیم آغازین بابیه|صفحهٔ ۲۱ نسخهٔ PDF، صفحات چاپی ۹–۱۰، اختلاف شرکت‌کنندگان در بدشت و حدود دانسته‌های ما|https://bahai-library.com/pdf/m/maceoin_sources_babi_history_proofed.pdf#page=21
+macArchive28|دنیس مک‌ایون، منابع تاریخ و تعالیم آغازین بابیه|صفحهٔ ۲۸ نسخهٔ PDF، صفحهٔ چاپی ۱۶، انتساب تدارک سوءقصد و پیامدهای آن|https://bahai-library.com/pdf/m/maceoin_sources_babi_history_proofed.pdf#page=28
+macArchive37|دنیس مک‌ایون، منابع تاریخ و تعالیم آغازین بابیه|صفحهٔ ۳۷ نسخهٔ PDF، صفحات چاپی ۲۵–۲۶، گزارش اعدام باب و اخراج رهبران بابی به بغداد|https://bahai-library.com/pdf/m/maceoin_sources_babi_history_proofed.pdf#page=37
+macArchive41|دنیس مک‌ایون، منابع تاریخ و تعالیم آغازین بابیه|صفحهٔ ۴۱ نسخهٔ PDF، صفحهٔ چاپی ۲۹، مسیر انتقال تبعیدیان و منشأ روایت اختلاف|https://bahai-library.com/pdf/m/maceoin_sources_babi_history_proofed.pdf#page=41
+bbArchive34|ادوارد براون، مواد مطالعهٔ دین بابی، روایت میرزا جواد|صفحهٔ ۳۴ نسخهٔ PDF، صفحهٔ چاپی ۴، تاریخ دعوت و شرح ادعاها از دید راوی بهائی|https://bahai-library.com/pdf/b/browne_materials_babi_religion_troxel.pdf#page=34
+bbArchive35|ادوارد براون، مواد مطالعهٔ دین بابی، روایت میرزا جواد|صفحهٔ ۳۵ نسخهٔ PDF، صفحات چاپی ۵–۶، گزارش بدشت و پیامدهای سوءقصد|https://bahai-library.com/pdf/b/browne_materials_babi_religion_troxel.pdf#page=35
+bbArchive36|ادوارد براون، مواد مطالعهٔ دین بابی، روایت میرزا جواد|صفحهٔ ۳۶ نسخهٔ PDF، صفحهٔ چاپی ۶، دستور خروج از ایران و عزیمت به بغداد|https://bahai-library.com/pdf/b/browne_materials_babi_religion_troxel.pdf#page=36
+bbArchive56|ادوارد براون، مواد مطالعهٔ دین بابی، روایت میرزا جواد|صفحهٔ ۵۶ نسخهٔ PDF، صفحات چاپی ۲۶–۲۷، شرح جدایی و اقدامات مأموران عثمانی|https://bahai-library.com/pdf/b/browne_materials_babi_religion_troxel.pdf#page=56
+tabArchive4|سیامک ذبیحی‌مقدم، واقعهٔ شیخ طبرسی|صفحهٔ ۴ نسخهٔ PDF، آغاز رویارویی، مسیر پیروان و زمینهٔ گردآمدن در طبرسی|https://journal.bahaistudies.ca/online/article/download/283/379/894#page=4
+civArchive8|عبدالبهاء، رسالهٔ مدنیه|صفحهٔ ۸ نسخهٔ PDF، پیشنهاد انتخاب اعضای موقت مجالس به رضایت و انتخاب جمهور|https://www.bahai.org/fa/library/authoritative-texts/abdul-baha/secret-divine-civilization/secret-divine-civilization.pdf#page=8
+schoolArchive119|سلی شاهور، مدارس فراموش‌شده|صفحهٔ ۱۱۹ نسخهٔ PDF، آغاز فصل «امین‌الدوله، رشدیه و انجمن معارف»، دعوت به تهران و مخالفت با مدرسه|https://aasoo.org/sites/default/files/book-files/Forgotten_Schools_090613.pdf#page=119
+econ8|حسن حکیمیان، اقتصاد عهد قاجار|صفحهٔ ۸ نسخهٔ PDF، فروش خالصه‌جات و تبدیل عملی تیول به مالکیت خصوصی|https://www.iranicaonline.org/articles/economy-viii-in-the-qajar-period/?generate_pdf=1#page=8
+econ5|حسن حکیمیان، اقتصاد عهد قاجار|صفحات ۴–۵ و ۷–۸ نسخهٔ PDF، راه سوئز، تجارت جنوب و کشاورزی صادراتی|https://www.iranicaonline.org/articles/economy-viii-in-the-qajar-period/?generate_pdf=1#page=5
+ott1|جوئل بینین، اصلاحات عثمانی و امپریالیسم اروپا|صفحهٔ چاپی ۴۴، متن و دامنهٔ فرمان‌های گلخانه و اصلاحات و سرنوشت قانون اساسی|https://psi427.cankaya.edu.tr/uploads/files/Beinin%2C%20Ott%20Reform%20and%20European%20Imperialism.pdf#page=1
+ott2|جوئل بینین، اصلاحات عثمانی و امپریالیسم اروپا|صفحهٔ چاپی ۴۵، انحلال ینی‌چری و اصلاحات مالی و نظامی محمود دوم|https://psi427.cankaya.edu.tr/uploads/files/Beinin%2C%20Ott%20Reform%20and%20European%20Imperialism.pdf#page=2
+merch11|گاد گیلبر، بازرگانان بزرگ در اواخر قاجار|صفحات ۱۰–۱۱ نسخهٔ PDF، خواسته‌های بازرگانان و سرنوشت مجلس وکلای تجار|https://www.iranicaonline.org/articles/qajar-big-merchants/?generate_pdf=1#page=11
+akbari1|ویلفرد مادلونگ، اخباریه|صفحات ۱–۳ نسخهٔ PDF، مبانی اخباریه و غلبهٔ اصولیان|https://www.iranicaonline.org/articles/akbariya/?generate_pdf=1#page=1
+akundzada10|حامد الگار، آخوندزاده|صفحهٔ ۱۰ نسخهٔ PDF، نقد یک کلمه در نامه به مستشارالدوله|https://www.iranicaonline.org/articles/akundzada-playwright/?generate_pdf=1#page=10
+oneWord4|ایرانیکا، زمینه‌های فکری انقلاب مشروطه|صفحهٔ ۴ نسخهٔ PDF، استدلال مستشارالدوله در یک کلمه|https://www.iranicaonline.org/articles/constitutional-revolution-i/?generate_pdf=1#page=4
+kani3|حامد الگار، حاج ملاعلی کنی|صفحهٔ ۳ نسخهٔ PDF، نامهٔ کنی به شاه دربارهٔ ملکم، سپهسالار و امتیاز رویتر|https://www.iranicaonline.org/articles/kani-haj-molla-ali/?generate_pdf=1#page=3
+fatwa8|حامد الگار، فتوا|صفحهٔ ۸ نسخهٔ PDF، اعتراض به امتیاز رویتر و متن و انتساب حکم تحریم تنباکو|https://www.iranicaonline.org/articles/fatwa/?generate_pdf=1#page=8
+masalek4|سیروس مسروری، طالبوف|صفحات ۴–۵ نسخهٔ PDF، قالب روایی و نقد نهادها در مسالک‌المحسنین|https://www.iranicaonline.org/articles/talebuf/?generate_pdf=1#page=4
+talebuf6|سیروس مسروری، طالبوف|صفحهٔ ۶ نسخهٔ PDF، مشخصات چاپ ایضاحات در خصوص آزادی|https://www.iranicaonline.org/articles/talebuf/?generate_pdf=1#page=6
+mason4|ایرانیکا، فراماسونری در دورهٔ قاجار|صفحات ۴–۵ نسخهٔ PDF، فراموشخانهٔ ملکم و اعضای شناخته‌شدهٔ آن|https://www.iranicaonline.org/articles/freemasonry-ii-in-the-qajar-period/?generate_pdf=1#page=4
+masonIntro4|ایرانیکا، درآمدی بر فراماسونری|صفحهٔ ۴ نسخهٔ PDF، احیای شبکه با مجمع آدمیت|https://www.iranicaonline.org/articles/freemasonry-i-intro/?generate_pdf=1#page=4
+brArchive26|ادوارد براون، انقلاب ایران|صفحهٔ ۲۶ نسخهٔ PDF، صفحهٔ چاپی ۳۶، نخستین شمارهٔ قانون|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=26
+brArchive62|ادوارد براون، انقلاب ایران|صفحهٔ ۶۲ نسخهٔ PDF، به‌قتل‌رسیدن سید حسین و سید عبدالـمجید پیش از مهاجرت قم|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=62
+brArchive72|ادوارد براون، انقلاب ایران|صفحهٔ ۷۲ نسخهٔ PDF، عزل ظل‌السلطان، تشنج تبریز و شورش سالارالدوله|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=72
+brArchive73|ادوارد براون، انقلاب ایران|صفحهٔ ۷۳ نسخهٔ PDF، قانون تشکیل انجمن‌های محلی و بازگشت تیول به دولت|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=73
+brArchive77|ادوارد براون، انقلاب ایران|صفحات ۷۷–۷۸ نسخهٔ PDF، نقل روزنامه دربارهٔ پایان بست|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=77
+brArchive83|ادوارد براون، انقلاب ایران|صفحات ۸۳–۸۴ نسخهٔ PDF، مذاکرات مجلس با دربار در پایان بحران|https://bahai-library.org/pdf/b/browne_persian_revolution.pdf#page=83
+amlak4|آن لمبتن، املاک|صفحهٔ ۴ نسخهٔ PDF، وقف عام و وقف خاص و تولیت|https://www.iranicaonline.org/articles/amlak/?generate_pdf=1#page=4
+baha13|خوان کول، بهاءالله|صفحهٔ ۱۳ نسخهٔ PDF، منابع اعلان رضوان و نامه‌های اعلام دعوی در سال‌های پس از بغداد|https://www.iranicaonline.org/articles/baha-allah/?generate_pdf=1#page=13
+azali3|دنیس مک‌ایون، بابیهٔ ازلی|صفحهٔ ۳ نسخهٔ PDF، فعالیت سیاسی نسل دوم و حدود انتساب ازلی|https://www.iranicaonline.org/articles/azali-babism/?generate_pdf=1#page=3
+daftar3|عباس امانت، زمینه‌های فکری انقلاب مشروطه|صفحهٔ ۳ نسخهٔ PDF، تاریخ و برنامهٔ دفتر تنظیمات ملکم|https://www.iranicaonline.org/articles/constitutional-revolution-i/?generate_pdf=1#page=3
+akhtar4|هیتوشی سوزوکی، اختر و امتیاز تنباکوی ایران|صفحهٔ ۴ نسخهٔ PDF، شرح مصاحبهٔ اختر با تالبوت در استانبول|https://www.jstage.jst.go.jp/article/ajames/1/0/1_KJ00004403356/_pdf#page=4
+currency10|حسن حکیمیان، اقتصاد عهد قاجار|صفحهٔ ۱۰ نسخهٔ PDF، کاهش ارزش قران و تغییر عیار نقره، برای زمینهٔ بحران سکه|https://www.iranicaonline.org/articles/economy-viii-in-the-qajar-period/?generate_pdf=1#page=10
+events4pdf|ونسا مارتین، رویدادهای انقلاب مشروطه|صفحهٔ ۴ نسخهٔ PDF، تاریخ بازداشت واعظ، مرگ طلبه و مهاجرت به قم|https://www.iranicaonline.org/articles/constitutional-revolution-ii/?generate_pdf=1#page=4
+events10pdf|ونسا مارتین، رویدادهای انقلاب مشروطه|صفحهٔ ۱۰ نسخهٔ PDF، اجتماعیون عامیون، حیدرخان و گسترش فعالیت در تبریز|https://www.iranicaonline.org/articles/constitutional-revolution-ii/?generate_pdf=1#page=10
+motammemOne|پیش‌نویس متمم و متن متمم قانون اساسی، آرشیو ایران|صفحهٔ ۱ نسخهٔ PDF، متن فارسی اصل هشتم در صورت نهایی با قید قانون دولتی|https://www.iran-archive.com/sites/default/files/2021-08/tarhe-ghanune-asasi-motammeme-ghanoone-asasie-mashroote-1286.pdf#page=1
+najmabadi87|افسانه نجم‌آبادی، آیا نام ما به یاد می‌ماند؟|ص ۸۷–۸۸، یادداشت ۳، حبل‌المتین کلکته، ۲۶ تیر ۱۲۸۴، ص ۱۲–۱۳؛ نقل و ارجاع در پژوهش نجم‌آبادی|https://www.academia.edu/3133760/_Is_our_name_remembered_Writing_the_history_of_Iranian_constitutionalism_as_if_women_and_gender_mattered#:~:text=Maktubaz%20Khurasan
