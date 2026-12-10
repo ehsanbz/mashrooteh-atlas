@@ -89,10 +89,28 @@ function episodeRef(episodeNumber, times = []) {
 function eventCard(record) {
   const card = node("article", "", "catalog-card");
   card.id = record.id;
-  const listening = node("details");
-  listening.append(node("summary", "ارجاع شنیداری"), episodeRef(record.episode, record.times));
+  const account = record.account ? [record.account] : (episodeDetails[record.id] || []);
+  const evidence = node("section", "", "record-evidence");
+  evidence.append(node("h4", "مآخذ مدخل"), episodeRef(record.episode, record.times));
+  if (record.references?.length) {
+    const list = node("ul");
+    for (const reference of record.references) {
+      const citation = node("li");
+      citation.append(reference.url ? link(reference.title, reference.url) : node("span",reference.title),
+        node("span", " · " + reference.locator));
+      list.append(citation);
+    }
+    evidence.append(list);
+  }
   card.append(node("span", `${record.kind} · ${record.period}`, "meta"), node("h3", record.title),
-    node("p", record.description), ...(episodeDetails[record.id] || []).map(paragraph => node("p",paragraph)), listening);
+    node("p", record.description), ...account.map(paragraph => node("p",paragraph)));
+  if (record.comparison) {
+    const comparison = node("section", "", "record-comparison");
+    comparison.append(node("h4","خوانش و اختلاف منابع"), node("p",record.comparison.text),
+      episodeRef(record.episode,record.comparison.times));
+    card.append(comparison);
+  }
+  card.append(evidence);
   if (record.people.length) {
     const related = node("p", "", "entries");
     record.people.forEach((id, index) => {
@@ -203,7 +221,8 @@ function render() {
     cards = episodes.filter(item => includes(item.title + recordCounts.get(item.number).map(record => record.title).join(" "))).map(episodeCard);
   } else {
     cards = records.filter(record => (!kind || record.kind === kind) && (!episode || episode === record.episode)
-      && includes([record.title, record.description, record.period, solarDates.text(record.period), ...(episodeDetails[record.id] || []), ...record.people.map(id => byPerson.get(id).name)].join(" "))).map(eventCard);
+      && includes([record.title, record.description, record.period, solarDates.text(record.period), record.account,record.comparison?.text,
+        ...(episodeDetails[record.id] || []), ...record.people.map(id => byPerson.get(id).name)].join(" "))).map(eventCard);
   }
   count.textContent = `${format.format(cards.length)} نتیجه`;
   results.replaceChildren(...(cards.length ? cards : [node("p", "نتیجه‌ای با این جست‌وجو و فیلترها پیدا نشد.")]));

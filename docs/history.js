@@ -148,16 +148,30 @@
       const record = catalogRecords.get(id);
       const notes = el("details","","secondary-source");
       notes.append(el("summary",record.title));
-      if (episodeDetails[id]) {
-        for (const paragraph of episodeDetails[id]) notes.append(el("p",paragraph));
-      } else {
-        notes.append(el("p",record.description));
+      for (const paragraph of record.account ? [record.account] : (episodeDetails[id] || [record.description])) {
+        notes.append(el("p",paragraph));
+      }
+      if (record.comparison) {
+        const comparison = el("section","","record-comparison");
+        comparison.append(el("h4","خوانش و اختلاف منابع"),el("p",record.comparison.text),
+          el("p",record.comparison.times.join("، "),"history-note"));
+        notes.append(comparison);
       }
       const episode = podcastIndex.episodes[record.episode-1];
       const ref = el("p","","history-note");
       ref.append(link("مدخل کامل و ارجاع به گفتار",recordUrl(id))," · ",
-        link(episode.title,episode.url),record.times[0] ? " · " + record.times[0] : "");
+        link(episode.title,episode.url)," · " + record.times.join("، "));
       notes.append(ref);
+      if (record.references?.length) {
+        const refs = el("ul", "", "history-citations");
+        for (const reference of record.references) {
+          const item = el("li");
+          item.append(reference.url ? link(reference.title,reference.url) : el("span",reference.title),
+            el("span"," · " + reference.locator));
+          refs.append(item);
+        }
+        notes.append(refs);
+      }
       timeDetail.append(notes);
     }
   }
@@ -314,8 +328,15 @@
       networkDetail.append(el("p",lifeLine(person),"history-note"));
       appendLifeSource(networkDetail,person);
     }
-    if (person.indexId) networkDetail.append(el("br"),link("پرونده و ارجاع‌های شخصیت",`history-index.html?view=people#${person.indexId}`));
-    if (tree) networkDetail.append(button("دیدن پیوندهای سیاسی و اجتماعی", () => openNetwork(person.id), "history-chip"));
+    if (person.indexId || tree) {
+      const actions = el("div", "", "person-actions");
+      if (person.indexId) actions.append(link("پرونده و ارجاع‌های شخصیت", `history-index.html?view=people#${person.indexId}`));
+      if (tree) actions.append(button("پیوندهای سیاسی و اجتماعی", () => {
+        openNetwork(person.id);
+        networkPerson.focus({preventScroll:true});
+      }, "text-button"));
+      networkDetail.append(actions);
+    }
     if (!connections.length) {
       networkDetail.append(el("p","در این دسته پیوندی برای این شخصیت ثبت نشده است."));
       return;

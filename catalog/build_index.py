@@ -52,16 +52,49 @@ def oral_sources(path):
     return sources
 
 
+def read_reviews():
+    catalog = ROOT / "catalog"
+    authorities = {
+        key: dict(title=title, locator=locator, url="" if url == "-" else url)
+        for key, title, locator, url in fields(catalog / "sources-review.txt", 4)
+    }
+    reviews = {}
+    for path in sorted(catalog.glob("review-*.txt")):
+        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            row = line.split("|")
+            if len(row) not in (3, 4):
+                raise ValueError(f"{path}:{line_number}: expected ID, timestamp(s), account, and optional source IDs")
+            key, times, account = row[:3]
+            if key in reviews or not account.strip():
+                raise ValueError(f"{path}:{line_number}: duplicate or empty review {key}")
+            refs = row[3].split(",") if len(row) == 4 else []
+            reviews[key] = dict(times=times.split(","), account=account, refs=refs)
+    additional = {
+        key: refs.split(",")
+        for key, refs in fields(catalog / "record-source-links.txt", 2)
+    }
+    comparisons = {
+        key: dict(times=times.split(","), text=note)
+        for key, times, note in fields(catalog / "record-comparisons.txt", 3)
+    }
+    return authorities, reviews, additional, comparisons
+
+
 def make_index(transcript_dir, feed_path, source_path):
     items = list(reversed(ElementTree.parse(feed_path).findall("channel/item")))
     episodes = []
     windows = {}
+    transcript_times = {}
     sources = oral_sources(source_path)
+    authorities, reviews, additional, comparisons = read_reviews()
     for number, item in enumerate(items, 1):
         text = (transcript_dir / f"ep-{number:03d}" / "transcript.md").read_text(encoding="utf-8")
         rows = [(time, normalized(spoken)) for time, spoken in SEGMENT.findall(text)]
         if not rows:
             raise ValueError(f"No timed segments in episode file {number}")
+        transcript_times[number] = {time for time, _ in rows}
         windows[number] = [(time, spoken, spoken + rows[i + 1][1] if i + 1 < len(rows) else spoken)
                            for i, (time, spoken) in enumerate(rows) if seconds(time) >= 125]
         enclosure = item.find("enclosure")
@@ -114,10 +147,35 @@ def make_index(transcript_dir, feed_path, source_path):
                    if any(ref["episode"] == episode for ref in person["refs"])
                    and any(normalized(name) in content for name in [person["name"], *person["aliases"]]
                            if len(normalized(name)) >= 5)]
-        records.append(dict(id=f"ep-{episode:02d}-{local_number:02d}", episode=episode,
+        record_id = f"ep-{episode:02d}-{local_number:02d}"
+        record = dict(id=record_id, episode=episode,
                             title=title, period=period, kind=kind, description=description,
-                            times=times, people=related))
+                            times=times, people=related)
+        review = reviews.get(record_id)
+        ref_ids = additional.get(record_id, []) + (review["refs"] if review else [])
+        if review:
+            absent = set(review["times"]) - transcript_times[episode]
+            if absent:
+                raise ValueError(f"{record_id}: timestamp absent from episode transcript: {sorted(absent)}")
+            record["times"] = review["times"]
+            record["account"] = review["account"]
+        comparison = comparisons.get(record_id)
+        if comparison:
+            absent = set(comparison["times"]) - transcript_times[episode]
+            if absent:
+                raise ValueError(f"{record_id}: comparison timestamp absent from episode transcript: {sorted(absent)}")
+            record["comparison"] = comparison
+        if ref_ids:
+            record["references"] = [authorities[key] for key in dict.fromkeys(ref_ids)]
+        records.append(record)
 
+    ids = {record["id"] for record in records}
+    old = (ROOT / "docs" / "episode-details.js").read_text(encoding="utf-8")
+    previous_reviews = set(re.findall(r'"(ep-\d\d-\d\d)"\s*:', old))
+    if set(reviews) & previous_reviews or ids != set(reviews) | previous_reviews:
+        raise ValueError("Editorial reviews must cover every record exactly once")
+    if (set(additional) | set(comparisons)) - ids or any(not record["times"] for record in records):
+        raise ValueError("Every record needs a timestamp and references must target an existing record")
     assert {record["episode"] for record in records} == set(windows), "Episode coverage mismatch"
     assert len({person["name"] for person in people}) == len(people), "Duplicate person"
     assert all(episode["url"].startswith("https://") for episode in episodes)
