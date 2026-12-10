@@ -53,7 +53,7 @@ let selected = events.some(event => event.id === requested) ? requested : "decre
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
-  if (value) node.textContent = value;
+  if (value) node.textContent = solarDates.text(value);
   if (className) node.className = className;
   return node;
 }
@@ -103,7 +103,7 @@ function render() {
   const filtered = events.filter(event =>
     (!city.value || event.city === city.value) &&
     (!period.value || event.phase === period.selectedIndex - 1) &&
-    normalize([event.title, event.date, event.description, event.city, event.people].join(" ")).includes(query)
+    normalize([event.title, solarDates.text(event.date), event.description, event.city, event.people].join(" ")).includes(query)
   );
   const current = filtered.find(event => event.id === selected) ?? filtered[0];
   selected = current?.id;

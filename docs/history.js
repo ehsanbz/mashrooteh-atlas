@@ -1,13 +1,49 @@
 (() => {
-  const {sources, chapters, people, dates, edges, trees} = historyAtlas;
-  const byId = new Map(people.map(person => [person.id, person]));
+  const {chapters} = historyAtlas;
+  const {personId,historicalLinks,datedOverride} = historyExpansion;
+  const sources = {...historyAtlas.sources,...historyExpansion.sources};
+  const catalogRecords = new Map(podcastIndex.records.map(record => [record.id,record]));
+  const catalogPeople = new Map(podcastIndex.people.map(person => [personId(Number(person.id.slice(7))),person]));
+  const byId = new Map([...historyAtlas.people,...historyExpansion.family].map(person => [person.id,person]));
+  for (const [id,person] of catalogPeople) {
+    if (!byId.has(id)) byId.set(id,{...person,id,refs:[]});
+  }
+  for (const [id,person] of byId) {
+    const catalogPerson = catalogPeople.get(id);
+    const life = historicalLifespans[id] || historicalLifespans[catalogPerson?.id.slice(7)];
+    if (life) {
+      person.birth = solarDates.date(life[0]);
+      person.death = solarDates.date(life[1]);
+      person.lifeSource = life[2];
+    }
+    if (catalogPerson) {
+      person.indexId = catalogPerson.id;
+      person.aliases = catalogPerson.aliases;
+    }
+  }
+  const people = [...byId.values()];
+  const edges = [...historyAtlas.edges,...historyExpansion.ties];
+  const qajar = historyAtlas.trees.qajar.flat();
+  const mozaffarBranch = ["shoa","azod","nosrat","naseri","ezzat","hassanMirza"];
+  const trees = {...historyAtlas.trees,qajar:[qajar[0],[...qajar.slice(1),...mozaffarBranch]],
+    mozaffar:["mozaffar",["mohammadali","salar","ahmad",...mozaffarBranch]],
+    foroughi:[personId(58),[personId(59)]]};
+  const linkedRecords = new Set(Object.values(historicalLinks).flat());
+  const dates = historyAtlas.dates.map(event => ({...event,span:solarDates.gregorian(event.date),records:historicalLinks[event.id] || []}));
+  for (const record of catalogRecords.values()) {
+    if (linkedRecords.has(record.id)) continue;
+    const override = datedOverride[record.id];
+    const span = /^\d{4}(?:-\d\d){0,2}$/.test(override || "") ? solarDates.gregorian(override) : solarDates.period(override || record.period);
+    if (span) dates.push({...record,span,group:record.kind,refs:historyExpansion.recordSources[record.id] || [],records:[record.id]});
+  }
+  const knownLives = people.filter(person => person.birth && person.death && person.birth.start <= person.death.end);
   const get = id => document.getElementById(id);
-  const number = new Intl.NumberFormat("fa-IR", {useGrouping:false});
-  const dateFormat = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {dateStyle:"long", timeZone:"UTC"});
-  const monthFormat = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {year:"numeric",month:"long", timeZone:"UTC"});
-  const typeNames = {"خویشاوندی":"family","همکاری":"alliance","تقابل":"opposition","جانشینی":"succession"};
+  const number = solarDates.number;
+  const typeNames = {"خویشاوندی":"family","همکاری":"alliance","تقابل":"opposition","جانشینی":"succession","تأثیر فکری":"influence"};
   const groups = {"زمینهٔ فکری":"ink","اعتراض":"opposition","دربار":"family","حقوق و نهادها":"alliance","سیاست خارجی":"succession"};
-  const ranges = {all:[1844,1921,10],leadup:[1844,1904,10],revolution:[1905,1911,1],aftermath:[1912,1921,2]};
+  const eventBounds = [Math.floor(Math.min(...dates.map(event=>event.span.start))),Math.floor(Math.max(...dates.map(event=>event.span.end)))];
+  const lifeBounds = [Math.floor(Math.min(...knownLives.map(person=>person.birth.start))),Math.floor(Math.max(...knownLives.map(person=>person.death.end)))];
+  const ranges = {all:[...eventBounds,10],leadup:[eventBounds[0],1283,10],revolution:[1284,1290,1],aftermath:[1291,eventBounds[1],2]};
   let timeMode = "events";
   let activeTime;
   const mapEventIds = new Set(["sugar","decree","first","laws","anjoman","treaty","supplement","coup","tabriz","isfahan","rasht","restored","second","ultimatum"]);
@@ -15,7 +51,7 @@
 
   function el(tag, label, cls) {
     const node = document.createElement(tag);
-    if (label) node.textContent = label;
+    if (label) node.textContent = solarDates.text(label);
     if (cls) node.className = cls;
     return node;
   }
@@ -37,7 +73,11 @@
     const list = el("ul", "", "history-citations");
     for (const key of new Set(keys)) {
       const row = el("li");
-      row.append(link(sources[key][0], sources[key][1]));
+      if (catalogRecords.has(key)) {
+        row.append(link(catalogRecords.get(key).title, recordUrl(key)));
+      } else {
+        row.append(link(sources[key][0], sources[key][1]));
+      }
       list.append(row);
     }
     return list;
@@ -92,17 +132,39 @@
   const timeRange = get("time-range");
   const timeDetail = get("time-detail");
   const timelineScroll = get("time-scroll");
-  function formatDate(date) {
-    if (date.length === 4) return number.format(Number(date));
-    if (date.length === 7) return monthFormat.format(new Date(date + "-01"));
-    return dateFormat.format(new Date(date));
+  const timeSearch = get("time-search");
+  function recordUrl(id) {
+    return `history-index.html?view=events&episode=${catalogRecords.get(id).episode}#${id}`;
   }
-
-  function decimalYear(date) {
-    const [year,month,day] = date.split("-").map(Number);
-    if (!month) return year + 0.5;
-    const start = Date.UTC(year,0,1);
-    return year + (Date.UTC(year,month-1,day || 15)-start)/(Date.UTC(year+1,0,1)-start);
+  function lifeLine(person) {
+    if (!person.birth && !person.death) return "";
+    return `تولد ${person.birth?.label || "نامشخص"} · مرگ ${person.death?.label || "ثبت نشده"}`;
+  }
+  function searchKey(text) {
+    return solarDates.ascii(text).normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[^\p{L}\p{N}]+/gu,"");
+  }
+  function showRecords(ids) {
+    for (const id of ids) {
+      const record = catalogRecords.get(id);
+      const notes = el("details","","secondary-source");
+      notes.append(el("summary",record.title));
+      if (episodeDetails[id]) {
+        for (const paragraph of episodeDetails[id]) notes.append(el("p",paragraph));
+      } else {
+        notes.append(el("p",record.description));
+      }
+      const episode = podcastIndex.episodes[record.episode-1];
+      const ref = el("p","","history-note");
+      ref.append(link("مدخل کامل و ارجاع به گفتار",recordUrl(id))," · ",
+        link(episode.title,episode.url),record.times[0] ? " · " + record.times[0] : "");
+      notes.append(ref);
+      timeDetail.append(notes);
+    }
+  }
+  function appendLifeSource(host,person) {
+    if (person.lifeSource && (person.birth || person.death)) {
+      host.append(link("مأخذ تاریخ تولد و مرگ",person.lifeSource));
+    }
   }
 
   function showTime(item) {
@@ -112,40 +174,47 @@
     }
     if (timeMode === "people") {
       timeDetail.replaceChildren(el("p",item.group,"meta"), el("h3",item.name),
-        el("p",`بازهٔ برگزیدهٔ فعالیت · ${number.format(item.from)} تا ${number.format(item.to)}`),
+        el("p",lifeLine(item)),
         el("p",item.description), citationList(item.refs));
-      timeDetail.append(button("نمایش در شبکهٔ شخصیت‌ها", () => {
+      appendLifeSource(timeDetail,item);
+      const actions = el("div","","story-controls");
+      actions.append(button("نمایش در شبکهٔ شخصیت‌ها", () => {
         openNetwork(item.id);
         get("relations").scrollIntoView();
         get("network-person").focus({preventScroll:true});
       }, "history-chip"));
+      timeDetail.append(actions);
     } else {
-      timeDetail.replaceChildren(el("p", [formatDate(item.date),item.place,item.group].join(" · "),"meta"),
+      timeDetail.replaceChildren(el("p", [item.span.label,item.place,item.group].filter(Boolean).join(" · "),"meta"),
         el("h3",item.title), el("p",item.description),citationList(item.refs));
       if (mapEventIds.has(item.id)) timeDetail.append(link("دیدن رویداد روی نقشه", `?event=${mapIds[item.id] || item.id}#explore`));
+      showRecords(item.records);
     }
   }
 
   function drawTime() {
-    const [first,last,interval] = ranges[timeRange.value];
+    const [first,last,interval] = timeMode === "people" ? [...lifeBounds,25] : ranges[timeRange.value];
     const end = last+1;
     const position = value => Math.max(0,Math.min(100,(value-first)/(end-first)*100));
     const years = [first];
     for (let year = Math.ceil((first+1)/interval)*interval; year <= last; year+=interval) years.push(year);
     const ticks = el("div","","time-axis");
-    const axisLabel = el("span","سال میلادی","time-name");
+    const axisLabel = el("span","هجری خورشیدی","time-name");
     const scale = el("div","","time-track");
     for (const year of years) {
-      const tick = el("span",number.format(year),"time-tick");
+      const tick = el("span",number(year),"time-tick");
       tick.style.left = position(year)+"%";
       scale.append(tick);
     }
     ticks.append(axisLabel,scale);
+    const query = timeSearch.value.trim().split(/\s+/).map(searchKey).filter(Boolean);
+    const matches = text => query.every(word => searchKey(text).includes(word));
     const entries = timeMode === "events"
-      ? dates.filter(item => Number(item.date.slice(0,4)) >= first && Number(item.date.slice(0,4)) <= last)
-        .sort((a,b) => decimalYear(a.date)-decimalYear(b.date))
-      : people.filter(item => item.to >= first && item.from <= last)
-        .sort((a,b) => a.from-b.from || a.name.localeCompare(b.name,"fa"));
+      ? dates.filter(item => item.span.end >= first && item.span.start <= last + 0.999 &&
+        matches([item.title,item.place,item.span.label,item.description].filter(Boolean).join(" ")))
+        .sort((a,b) => a.span.start-b.span.start)
+      : knownLives.filter(item => matches([item.name,item.group,lifeLine(item),...(item.aliases || [])].join(" ")))
+        .sort((a,b) => a.birth.start-b.birth.start || a.name.localeCompare(b.name,"fa"));
     const rows = entries.map(item => {
       const row = button("",() => showTime(item),"time-row");
       row.dataset.time = item.id;
@@ -158,16 +227,24 @@
         track.append(rule);
       }
       const marker = el("span","","time-marker");
-      marker.classList.add(timeMode === "events" ? groups[item.group] : "activity");
-      if (timeMode === "events") marker.style.left = position(decimalYear(item.date))+"%";
-      else {
-        const left = position(item.from);
-        const right = position(item.to+1);
+      if (timeMode === "events") {
+        marker.classList.add(groups[item.group] || "ink");
+        const left = position(item.span.start);
+        const right = position(item.span.end);
+        marker.style.left = (right-left<1.6 ? (right+left)/2 : left)+"%";
+        if (right-left>=1.6) {
+          marker.classList.add("date-band");
+          marker.style.width = (right-left)+"%";
+        }
+      } else {
+        marker.classList.add("activity");
+        const left = position(item.birth.start);
+        const right = position(item.death.end);
         marker.style.left = left+"%";
         marker.style.width = (right-left)+"%";
       }
       track.append(marker);
-      const time = timeMode === "events" ? formatDate(item.date) : `${number.format(item.from)} تا ${number.format(item.to)}`;
+      const time = timeMode === "events" ? item.span.label : lifeLine(item);
       row.setAttribute("aria-label",`${title}، ${time}`);
       row.setAttribute("aria-controls","time-detail");
       name.append(el("small",time,"time-summary"));
@@ -175,22 +252,25 @@
       return row;
     });
     chart.replaceChildren(ticks,...rows);
-    if (entries.length) showTime(entries.find(item => item.id === activeTime) || entries.find(item => item.id === "decree") || entries[0]);
+    if (entries.length) showTime(entries.find(item => item.id === activeTime) || entries[0]);
     else timeDetail.replaceChildren(el("p","در این بازه مدخلی ثبت نشده است."));
     get("time-note").textContent = timeMode === "people"
-      ? "هر نوار بازهٔ برگزیدهٔ فعالیت تاریخی را نشان می‌دهد. برای دیدن بخش دیگر نمودار، آن را افقی پیمایش کنید."
-      : "نقطه‌ها بر حسب سال میلادی‌اند. برای تاریخ‌های ماهانه یا سالانه، جای نقطه تقریبی است.";
+      ? `${number(entries.length)} از ${number(knownLives.length)} زندگی‌نامهٔ تاریخ‌دار. نوارها از تولد تا مرگ‌اند. حدود سال، دقت کمتر منبع را نشان می‌دهد. شخصیت‌های بدون هر دو تاریخ در نمایه در دسترس‌اند.`
+      : `${number(entries.length)} از ${number(dates.length)} مدخل تاریخ‌دار. تاریخ تقریبی یا بازه با توجه به دقت مأخذ نمایش داده شده است.`;
   }
 
   get("time-modes").addEventListener("click",event => {
     const option = event.target.closest("button[data-mode]");
     if (!option) return;
     timeMode = option.dataset.mode;
+    get("time-range-label").hidden = timeMode === "people";
+    timeSearch.value = "";
     activeTime = undefined;
     for (const tab of get("time-modes").children) tab.setAttribute("aria-pressed",String(tab === option));
     drawTime();
   });
   timeRange.addEventListener("change",() => {timelineScroll.scrollTop=0; drawTime();});
+  timeSearch.addEventListener("input",() => {timelineScroll.scrollTop=0; drawTime();});
   drawTime();
 
   const networkMode = get("network-mode");
@@ -230,6 +310,11 @@
 
   function renderPerson(person, connections, tree) {
     networkDetail.replaceChildren(personHeader(person), el("p",person.description),citationList(person.refs));
+    if (lifeLine(person)) {
+      networkDetail.append(el("p",lifeLine(person),"history-note"));
+      appendLifeSource(networkDetail,person);
+    }
+    if (person.indexId) networkDetail.append(el("br"),link("پرونده و ارجاع‌های شخصیت",`history-index.html?view=people#${person.indexId}`));
     if (tree) networkDetail.append(button("دیدن پیوندهای سیاسی و اجتماعی", () => openNetwork(person.id), "history-chip"));
     if (!connections.length) {
       networkDetail.append(el("p","در این دسته پیوندی برای این شخصیت ثبت نشده است."));
@@ -326,7 +411,7 @@
     get("network-person-label").hidden = Boolean(tree);
     get("network-filter-label").hidden = Boolean(tree);
     if (tree) {
-      const [root,children,descendants] = tree;
+      const [root,children,descendants = []] = tree;
       const allowed = new Set([root,...children,...descendants]);
       if (!allowed.has(treeFocus)) treeFocus = root;
       const list = el("ul","","family-tree");

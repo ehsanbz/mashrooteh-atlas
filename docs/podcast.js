@@ -21,7 +21,7 @@ document.getElementById("coverage").textContent =
 
 function node(tag, value, className) {
   const item = document.createElement(tag);
-  if (value) item.textContent = value;
+  if (value) item.textContent = solarDates.text(value);
   if (className) item.className = className;
   return item;
 }
@@ -92,7 +92,7 @@ function eventCard(record) {
   const listening = node("details");
   listening.append(node("summary", "ارجاع شنیداری"), episodeRef(record.episode, record.times));
   card.append(node("span", `${record.kind} · ${record.period}`, "meta"), node("h3", record.title),
-    node("p", record.description), listening);
+    node("p", record.description), ...(episodeDetails[record.id] || []).map(paragraph => node("p",paragraph)), listening);
   if (record.people.length) {
     const related = node("p", "", "entries");
     record.people.forEach((id, index) => {
@@ -203,7 +203,7 @@ function render() {
     cards = episodes.filter(item => includes(item.title + recordCounts.get(item.number).map(record => record.title).join(" "))).map(episodeCard);
   } else {
     cards = records.filter(record => (!kind || record.kind === kind) && (!episode || episode === record.episode)
-      && includes([record.title, record.description, record.period, ...record.people.map(id => byPerson.get(id).name)].join(" "))).map(eventCard);
+      && includes([record.title, record.description, record.period, solarDates.text(record.period), ...(episodeDetails[record.id] || []), ...record.people.map(id => byPerson.get(id).name)].join(" "))).map(eventCard);
   }
   count.textContent = `${format.format(cards.length)} نتیجه`;
   results.replaceChildren(...(cards.length ? cards : [node("p", "نتیجه‌ای با این جست‌وجو و فیلترها پیدا نشد.")]));

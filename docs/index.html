@@ -7,10 +7,15 @@
 <title>اطلس تاریخ مشروطهٔ ایران</title>
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="history.css">
+<script src="solar-dates.js" defer></script>
 <script src="episodes.js" defer></script>
 <script src="portraits.js" defer></script>
 <script src="atlas.js" defer></script>
+<script src="podcast-index.js" defer></script>
 <script src="history-data.js" defer></script>
+<script src="history-expansion.js" defer></script>
+<script src="history-life.js" defer></script>
+<script src="episode-details.js" defer></script>
 <script src="history.js" defer></script>
 </head>
 <body>
@@ -19,7 +24,7 @@
 <main>
 <section class="hero"><div class="wrap opening">
 <div><p class="eyebrow">تاریخ مشروطه‌خواهی در ایران</p><h1>اطلس مشروطه</h1><p class="intro">از تجربه‌های اصلاح در روزگار قاجار تا مجلس، استبداد صغیر و بازگشت مشروطه. روایت را با اسناد دوره بخوانید و مسیر رویدادها، شهرها و شخصیت‌ها را دنبال کنید.</p><div class="hero-actions"><a class="action" href="#story">خواندن روایت</a><a class="hero-link" href="#timeline">کاوش در نوار زمان</a></div></div>
-<figure class="archive"><a href="https://commons.wikimedia.org/wiki/File:Parliamenttehran1906.jpg"><img src="assets/majles.jpg" alt="عکس تاریخی گردهمایی در مجلس تهران"></a><figcaption>مجلس تهران، ۱۹۰۶ · ویکی‌مدیا کامنز</figcaption></figure>
+<figure class="archive"><a href="https://commons.wikimedia.org/wiki/File:Parliamenttehran1906.jpg"><img src="assets/majles.jpg" alt="عکس تاریخی گردهمایی در مجلس تهران"></a><figcaption>مجلس تهران، ۱۲۸۵ خورشیدی · ویکی‌مدیا کامنز</figcaption></figure>
 </div></section>
 <section class="wrap section" id="story">
 <div class="section-lead"><div><h2>روایت تاریخی</h2><p>از خواست حکومت قانون تا کشاکش بر سر اختیار مجلس و دولت.</p></div><a href="history-index.html">جست‌وجو در نمایهٔ تاریخی</a></div>
@@ -29,15 +34,15 @@
 </section>
 <section class="wrap section" id="timeline">
 <h2>نوار زمان</h2>
-<p>با انتخاب یک نقطه یا نوار، شرح رویداد یا دورهٔ فعالیت شخصیت را بخوانید.</p>
-<div class="history-controls"><div id="time-modes" class="toggle-group" aria-label="نوع نوار زمان"><button type="button" data-mode="events" aria-pressed="true">رویدادها</button><button type="button" data-mode="people" aria-pressed="false">شخصیت‌ها</button></div><label>بازهٔ زمانی<select id="time-range"><option value="all">۱۸۴۴ تا ۱۹۲۱</option><option value="leadup">زمینه‌ها · ۱۸۴۴ تا ۱۹۰۴</option><option value="revolution" selected>انقلاب و مجالس اول و دوم · ۱۹۰۵ تا ۱۹۱۱</option><option value="aftermath">پیامدها · ۱۹۱۲ تا ۱۹۲۱</option></select></label></div>
+<p>رویدادهای تاریخ‌دار و عمر شخصیت‌ها را روی محور هجری خورشیدی دنبال کنید.</p>
+<div class="history-controls"><div id="time-modes" class="toggle-group" aria-label="نوع نوار زمان"><button type="button" data-mode="events" aria-pressed="true">رویدادها</button><button type="button" data-mode="people" aria-pressed="false">شخصیت‌ها</button></div><label id="time-range-label">بازهٔ زمانی<select id="time-range"><option value="all" selected>همهٔ رویدادها</option><option value="leadup">پیش از ۱۲۸۴ خورشیدی</option><option value="revolution">انقلاب و مجلس‌ها · ۱۲۸۴ تا ۱۲۹۰</option><option value="aftermath">پیامدها · از ۱۲۹۱</option></select></label><label>جست‌وجو<input id="time-search" type="search" placeholder="نام یا عنوان"></label></div>
 <p class="history-note" id="time-note"></p>
 <div id="time-scroll" class="time-scroll" tabindex="0" role="region" aria-label="خط زمانی با پیمایش افقی"><div id="time-chart"></div></div>
 <article class="history-detail" id="time-detail" aria-live="polite"></article>
 </section>
 <section class="wrap section" id="relations">
 <div class="section-lead"><div><h2>شبکهٔ شخصیت‌ها و خاندان‌ها</h2><p>یک شخصیت را انتخاب کنید تا پیوندهای نزدیکش را ببینید. معنی هر پیوند و مأخذ آن در کنار نمودار می‌آید.</p></div><a href="history-index.html?view=people#index">نمایهٔ شخصیت‌ها</a></div>
-<div class="history-controls"><label>نمایش<select id="network-mode"><option value="network">پیوندهای یک شخصیت</option><option value="qajar">شاخه‌ای از خاندان قاجار</option><option value="bakhtiari">خاندان حسینقلی‌خان ایلخانی</option></select></label><label id="network-person-label">شخصیت<select id="network-person"></select></label><label id="network-filter-label">نوع رابطه<select id="network-filter"><option value="">همهٔ روابط</option><option value="خویشاوندی">خویشاوندی</option><option value="همکاری">همکاری</option><option value="تقابل">تقابل</option><option value="جانشینی">جانشینی</option></select></label></div>
+<div class="history-controls"><label>نمایش<select id="network-mode"><option value="network">پیوندهای یک شخصیت</option><option value="qajar">خاندان قاجار</option><option value="mozaffar">فرزندان مظفرالدین‌شاه</option><option value="bakhtiari">خاندان حسینقلی‌خان ایلخانی</option><option value="foroughi">خاندان فروغی</option></select></label><label id="network-person-label">شخصیت<select id="network-person"></select></label><label id="network-filter-label">نوع رابطه<select id="network-filter"><option value="">همهٔ روابط</option><option value="خویشاوندی">خویشاوندی</option><option value="همکاری">همکاری</option><option value="تقابل">تقابل</option><option value="جانشینی">جانشینی</option><option value="تأثیر فکری">تأثیر فکری</option></select></label></div>
 <div class="network-layout"><div id="network-diagram" class="network-diagram"></div><article id="network-detail" class="history-detail" aria-live="polite"></article></div>
 </section>
 <section class="wrap section" id="explore">
