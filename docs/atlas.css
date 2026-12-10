@@ -12,3 +12,4 @@ header{background:#1b2c26;color:var(--paper)}.bar{display:flex;justify-content:s
 @media(max-width:780px){.opening,.atlas{grid-template-columns:1fr}.archive{max-width:34rem}.people,.episodes{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{max-height:25rem}}
 @media(max-width:480px){.bar{display:block}.brand{display:block;margin-bottom:.35rem}nav{gap:.15rem .8rem;font-size:.88rem}.filters{grid-template-columns:1fr 1fr;gap:.55rem}.filters label:first-child{grid-column:span 2}.people,.episodes{grid-template-columns:1fr}.opening{padding-block:2rem}}
 .portrait{margin:0 0 .65rem;background:#ede2cb;border-radius:.2rem;overflow:hidden}.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#e6d9bf}.portrait figcaption{font-size:.875rem;padding:.2rem .55rem;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}.hero-link{color:var(--card)}
