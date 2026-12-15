@@ -135,13 +135,47 @@
     }
     return list;
   }
+  function sceneEvidence(ids) {
+    const records = ids.split(" ").map(id => catalogRecords.get("ep-" + id));
+    const aside = el("aside","","scene-evidence");
+    const works = new Map();
+    for (const record of records) {
+      for (const ref of record.references || []) works.set([ref.url,ref.title,ref.locator].join("|"),ref);
+    }
+    if (works.size) {
+      aside.append(el("strong","اسناد و پژوهش‌ها"));
+      const list = el("ul");
+      for (const ref of works.values()) {
+        const row = el("li");
+        row.append(ref.url ? link(ref.title,ref.url) : ref.title);
+        if (ref.locator) row.append(" · ",ref.locator);
+        list.append(row);
+      }
+      aside.append(list);
+    }
+    aside.append(el("strong","پرونده‌های شنیداری · ماجرای مشروطه"));
+    const audio = el("ul");
+    for (const record of records) {
+      const row = el("li");
+      row.append(link(record.title,recordUrl(record.id)), " · قسمت " + number(record.episode));
+      if (record.times?.length) {
+        const time = el("bdi");
+        time.dir = "ltr";
+        time.textContent = record.times[0];
+        row.append(" · ",time);
+      }
+      audio.append(row);
+    }
+    aside.append(audio);
+    return aside;
+  }
   const storyNav = get("story-navigation");
   const story = get("story-chapter");
   const halls = {
     roots: [
       "چه کسی می‌توانست جلوی تصمیم شاه را بگیرد؟",
-      "برای فهمیدن ماجرای قند، چند سال به عقب برگردیم. ناصرالدین‌شاه امتیاز خرید و فروش تنباکو را به یک شرکت خارجی واگذار کرد. از کشتزار تا بازار، کسانی که از تنباکو نان می‌خوردند با تصمیمی روبه‌رو شدند که در آن سهمی نداشتند.",
-      "بازرگانان و روحانیان در چند شهر به اعتراض برخاستند. تحریم مصرف تنباکو به لغو امتیاز انجامید. اما اگر فردا حاکمی دوباره خودسرانه تصمیم می‌گرفت، مردم کجا می‌توانستند شکایت کنند؟",
+      "تهران، ۱۴ دی ۱۲۷۰. خبر پیچیده که میرزا حسن آشتیانی باید از تهران برود. جمعیت به حرکت درمی‌آید. حکومت از این مجتهد خواسته بود در برابر مردم قلیان بکشد. چرا دربار برای شکستن یک تحریم به قلیان او نیاز داشت؟",
+      "چهارده سال بعد، مجازات دو تاجر قند باز هم بازار تهران را به اعتراض کشاند. برای فهمیدن پیوند این دو روز، از روستاها و راه‌های تجارت آغاز می‌کنیم. در طول راه به سراغ کسانی می‌رویم که در دیوان، مدرسه، بازار و انجمن‌ها دربارهٔ حدود اختیار حکومت اختلاف داشتند.",
       "طباطبایی", "سید محمد طباطبایی", "یکی از روحانیانی که سال‌ها بعد در تهران خواستار تأسیس عدالتخانه شد."
     ],
     assembly: [
@@ -175,6 +209,7 @@
     if (index < 0 && story.childElementCount) return;
     const i = Math.max(0, index);
     const [key,,period,paragraphs,refs] = chapters[i];
+    const roots = key === "roots";
     const [question,start,end,object,title,note] = halls[key];
     for (const tab of storyNav.children) {
       if (tab.dataset.chapter === key) tab.setAttribute("aria-current","step");
@@ -182,7 +217,7 @@
     }
     const panel = el("div","","hall-panel");
     const text = el("div");
-    text.append(el("p", "تالار " + number(i+1) + " از " + number(chapters.length) + " · " + period,"meta"),
+    text.append(el("p", "تالار " + number(i+1) + " از " + number(chapters.length) + " · " + (roots ? "از ایران قاجاری تا آذر ۱۲۸۴" : period),"meta"),
       el("h3",question), el("p",start), el("p",end));
     const exhibit = el("figure","","exhibit");
     const photo = portraitPhotos[object];
@@ -202,17 +237,22 @@
     const more = el("div","","hall-reading");
     const outline = el("nav","","reading-guide");
     outline.setAttribute("aria-label","فهرست این تالار");
-    function section(title) {
+    function section(title, label = title) {
       const heading = el("h4",title);
       heading.tabIndex = -1;
-      outline.append(button(title,() => {
+      outline.append(button(label,() => {
         heading.focus({preventScroll:true});
         heading.scrollIntoView();
       },"history-chip"));
       more.append(heading);
     }
     const order = {roots:[0,1,2],assembly:[0,1,2],first:[0,1,2],resistance:[0,null,1,2],second:[0,2,null,1]};
-    galleryNotes[key].forEach(([title,body],n) => {
+    if (roots) {
+      rootsScenes.forEach(([label,period,title,ids,paragraphs],n) => {
+        section(title,number(n+1) + " · " + label);
+        more.append(el("p",period,"meta"),...paragraphs.map(p => el("p",p)),sceneEvidence(ids));
+      });
+    } else galleryNotes[key].forEach(([title,body],n) => {
       section(title);
       more.append(el("p",body));
       const context = paragraphs[order[key][n]];
@@ -220,6 +260,29 @@
     });
     section("گاه‌شمار و پرونده‌های این تالار");
     more.append(hallChronology(key));
+    if (roots) {
+      section("یادداشت‌های زمینه‌ای");
+      galleryNotes.roots.forEach(([title,body],n) => {
+        more.append(el("h5",title),el("p",body),el("p",paragraphs[n],"hall-context"));
+      });
+      more.append(sceneEvidence("13-01"));
+      section("کتابخانهٔ تالار اول");
+      more.append(el("p","این فهرست، آثار معرفی‌شده و نقدشده در ۱۹ قسمت نخست «ماجرای مشروطه» را به ترتیب فایل‌های پادکست نشان می‌دهد. برای پیگیری هر ادعای تاریخی به ارجاع‌های زیر همان بخش مراجعه کنید."));
+      rootsReading.forEach((titles,index) => {
+        const group = el("details","", "hall-books");
+        const entry = catalogRecords.get("ep-" + String(index+1).padStart(2,"0") + "-01");
+        group.append(el("summary","قسمت " + number(index+1) + " · " + entry.title));
+        const list = el("ul");
+        for (const title of titles) {
+          const row = el("li");
+          row.dir = "auto";
+          row.textContent = title;
+          list.append(row);
+        }
+        group.append(list);
+        more.append(group);
+      });
+    }
     section("اسناد و پژوهش‌ها");
     more.append(citationList([...refs,"revolution",hallRanges[key][2],...(object === "laws" ? ["laws"] : [])]));
     const controls = el("div","","story-controls");

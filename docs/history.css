@@ -34,3 +34,11 @@
 .hall-dates p{margin:0}
 .story-chapter .story-controls{align-items:center;gap:1.3rem}
 @media(max-width:740px){.hall-panel{grid-template-columns:1fr}.chapter-nav a{font-size:.86rem}.exhibit img{height:10rem}}
+.scene-evidence{border-inline-start:3px solid var(--gold);padding:.6rem 1rem;margin:1.5rem 0 2.5rem;background:#efe7d54d;font-size:.9rem;line-height:1.9;overflow-wrap:anywhere}
+.scene-evidence ul{padding-inline-start:1.1rem;margin:.25rem 0 .65rem}
+.scene-evidence strong,.hall-reading h5{color:var(--green)}
+.hall-reading h5{font-size:1.15rem;margin-bottom:.3rem}
+.hall-reading h4+.meta{margin-top:0}
+.hall-books{border-bottom:1px solid var(--rule);padding:.5rem 0;overflow-wrap:anywhere}
+.hall-books summary{cursor:pointer;font-weight:600;color:var(--green)}
+.hall-books li{margin-block:.45rem}
