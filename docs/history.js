@@ -511,10 +511,9 @@
   networkPerson.value = "mohammadali";
   let treeFocus;
 
-  const photoNames = {mozaffar:"مظفرالدین‌شاه",behbahani:"بهبهانی",tabatabai:"طباطبایی",taqi:"تقی‌زاده",sattar:"ستارخان",baqer:"باقرخان"};
   function personHeader(person) {
     const header = el("div","","network-person");
-    const photo = portraitPhotos[photoNames[person.id]];
+    const photo = portraitPhotos[person.name] || portraitPhotos[catalogPeople.get(person.id)?.name];
     if (photo) {
       const img = el("img");
       img.src = photo.image;
@@ -522,12 +521,13 @@
       img.width = 64;
       img.height = 72;
       const photoLink = link("",photo.source);
-      photoLink.setAttribute("aria-label","منبع عکس " + person.name);
+      photoLink.setAttribute("aria-label","منبع تصویر " + person.name);
       photoLink.append(img);
       header.append(photoLink);
     }
     const labels = el("div");
     labels.append(el("p",person.group,"meta"),el("h3",person.name));
+    if (photo?.caption) labels.append(el("p",photo.caption,"meta"));
     header.append(labels);
     return header;
   }

@@ -203,8 +203,12 @@ for (const [name, bio] of portraits) {
     image.height = 320;
     const caption = element("figcaption");
     if (photo.caption) caption.append(photo.caption + " · ");
-    caption.append(sourceLink("منبع عکس", photo.source));
-    frame.append(image, caption);
+    caption.append(sourceLink("منبع تصویر", photo.source));
+    if (photo.painting) caption.append(" · ",sourceLink(photo.painting.caption,photo.painting.image),
+      " · ",sourceLink("منبع نقاشی",photo.painting.source));
+    const zoom = sourceLink("",photo.image);
+    zoom.append(image);
+    frame.append(zoom, caption);
     card.append(frame);
   }
   const button = element("a", "رویدادهای مرتبط");

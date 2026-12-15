@@ -130,15 +130,11 @@ function eventCard(record) {
   return card;
 }
 
-const photoAliases = {
-  "حسن تقی‌زاده":"تقی‌زاده",
-  "عبدالله بهبهانی":"بهبهانی", "محمد طباطبایی":"طباطبایی"
-};
 
 function personCard(person) {
   const card = node("article", "", "catalog-card");
   card.id = person.id;
-  const photo = portraitPhotos[photoAliases[person.name] || person.name];
+  const photo = portraitPhotos[person.name];
   if (photo) {
     const figure = node("figure", "", "portrait");
     const image = node("img");
@@ -146,8 +142,12 @@ function personCard(person) {
     image.alt = photo.caption || person.name;
     image.loading = "lazy";
     const caption = node("figcaption");
-    caption.append(link("منبع عکس", photo.source));
-    figure.append(image, caption);
+    if (photo.caption) caption.append(photo.caption + " · ");
+    caption.append(link("منبع تصویر", photo.source));
+    if (photo.painting) caption.append(" · ", link(photo.painting.caption,photo.painting.source));
+    const zoom = link("",photo.image);
+    zoom.append(image);
+    figure.append(zoom, caption);
     card.append(figure);
   }
   card.append(node("span", person.group, "meta"), node("h3", person.name), node("p", person.description));
