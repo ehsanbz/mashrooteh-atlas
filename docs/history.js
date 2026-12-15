@@ -1,7 +1,7 @@
 (() => {
   const {chapters} = historyAtlas;
   const {personId,historicalLinks,datedOverride} = historyExpansion;
-  const sources = {...historyAtlas.sources,...historyExpansion.sources};
+  const sources = {...historyAtlas.sources,...historyExpansion.sources,...gallerySources};
   const catalogRecords = new Map(podcastIndex.records.map(record => [record.id,record]));
   const catalogPeople = new Map(podcastIndex.people.map(person => [personId(Number(person.id.slice(7))),person]));
   const byId = new Map([...historyAtlas.people,...historyExpansion.family].map(person => [person.id,person]));
@@ -135,9 +135,13 @@
     }
     return list;
   }
-  function sceneEvidence(ids) {
-    const records = ids.split(" ").map(id => catalogRecords.get("ep-" + id));
+  function sceneEvidence(ids, keys = "") {
+    const records = ids ? ids.split(" ").map(id => catalogRecords.get("ep-" + id)) : [];
     const aside = el("aside","","scene-evidence");
+    if (keys) {
+      aside.append(el("strong","منابع این بخش"),citationList(keys.split(" ")));
+    }
+    if (!records.length) return aside;
     const works = new Map();
     for (const record of records) {
       for (const ref of record.references || []) works.set([ref.url,ref.title,ref.locator].join("|"),ref);
@@ -246,32 +250,35 @@
       },"history-chip"));
       more.append(heading);
     }
-    const order = {roots:[0,1,2],assembly:[0,1,2],first:[0,1,2],resistance:[0,null,1,2],second:[0,2,null,1]};
-    if (roots) {
-      rootsScenes.forEach(([label,period,title,ids,paragraphs],n) => {
-        section(title,number(n+1) + " · " + label);
-        more.append(el("p",period,"meta"),...paragraphs.map(p => el("p",p)),sceneEvidence(ids));
-      });
-    } else galleryNotes[key].forEach(([title,body],n) => {
-      section(title);
-      more.append(el("p",body));
-      const context = paragraphs[order[key][n]];
-      if (context) more.append(el("p",context,"hall-context"));
+    const scenes = roots ? rootsScenes : galleryScenes[key];
+    outline.tabIndex = -1;
+    scenes.forEach(([label,when,title,ids,body,keys],n) => {
+      section(title,number(n+1) + " · " + label);
+      more.append(el("p",when,"meta"),...body.map(p => el("p",p)),sceneEvidence(ids,keys));
+      const back = button("فهرست بخش‌های تالار",() => {
+        outline.focus({preventScroll:true});
+        outline.scrollIntoView();
+      },"history-chip");
+      more.append(back);
     });
     section("گاه‌شمار و پرونده‌های این تالار");
     more.append(hallChronology(key));
-    if (roots) {
-      section("یادداشت‌های زمینه‌ای");
-      galleryNotes.roots.forEach(([title,body],n) => {
-        more.append(el("h5",title),el("p",body),el("p",paragraphs[n],"hall-context"));
-      });
-      more.append(sceneEvidence("13-01"));
-      section("کتابخانهٔ تالار اول");
-      more.append(el("p","این فهرست، آثار معرفی‌شده و نقدشده در ۱۹ قسمت نخست «ماجرای مشروطه» را به ترتیب فایل‌های پادکست نشان می‌دهد. برای پیگیری هر ادعای تاریخی به ارجاع‌های زیر همان بخش مراجعه کنید."));
-      rootsReading.forEach((titles,index) => {
+    section("یادداشت‌های زمینه‌ای");
+    const order = {resistance:[0,null,1,2],second:[0,2,null,1]}[key] || [0,1,2];
+    galleryNotes[key].forEach(([title,body],n) => {
+      more.append(el("h5",title),el("p",body));
+      if (order[n] != null) more.append(el("p",paragraphs[order[n]],"hall-context"));
+    });
+    if (roots) more.append(sceneEvidence("13-01"));
+    section("کتابخانهٔ تالار " + ["اول","دوم","سوم","چهارم","پنجم"][i]);
+    if (roots || key === "assembly" || key === "first") {
+      const start = roots ? 1 : key === "assembly" ? 19 : 23;
+      const books = roots ? rootsReading : galleryReading.slice(start-19,key === "assembly" ? 6 : undefined);
+      more.append(el("p","آثار معرفی‌شده و نقدشده در «ماجرای مشروطه» به ترتیب فایل‌های خوراک پادکست آمده‌اند. شمارهٔ فایل‌ها به دلیل وجود قسمت ویژه ممکن است با عنوان صوتی فرق کند. برای پیگیری هر ادعا ارجاع‌های همان بخش را ببینید."));
+      books.forEach((titles,index) => {
+        if (!titles.length) return;
         const group = el("details","", "hall-books");
-        const entry = catalogRecords.get("ep-" + String(index+1).padStart(2,"0") + "-01");
-        group.append(el("summary","قسمت " + number(index+1) + " · " + entry.title));
+        group.append(el("summary","فایل " + number(start+index) + " · " + podcastIndex.episodes.find(e => e.number === start+index).title));
         const list = el("ul");
         for (const title of titles) {
           const row = el("li");
@@ -282,6 +289,11 @@
         group.append(list);
         more.append(group);
       });
+    } else {
+      more.append(el("p",key === "resistance" ? "روایت ماهانهٔ صوتی پیش از حمله به مجلس پایان می‌یابد. برای این دوره، گزارش براون و نوشته‌های هم‌زمان را کنار پژوهش‌های مربوط به شهرها و افراد بخوانید. ارجاع‌های شنیداری اینجا به پیشینهٔ اشخاص و جریان‌ها برمی‌گردند." : "شوستر در ۱۲۹۱ خورشیدی شرح مأموریتش را منتشر کرد. او خود یکی از طرف‌های اختلاف بود. برای سنجیدن روایتش، گزارش او را با پژوهش‌های مربوط به نیابت سلطنت، مجلس و سیاست خارجی کنار هم بخوانید."));
+      for (const [label,,, , ,keys] of scenes) {
+        more.append(el("h5",label),citationList(keys.split(" ")));
+      }
     }
     section("اسناد و پژوهش‌ها");
     more.append(citationList([...refs,"revolution",hallRanges[key][2],...(object === "laws" ? ["laws"] : [])]));
