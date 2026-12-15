@@ -10,7 +10,12 @@ const byPerson = new Map(people.map(person => [person.id, person]));
 const tabs = Object.fromEntries(["events","people","episodes"].map(mode => [mode, document.getElementById("show-" + mode)]));
 const recordKinds = [...new Set(records.map(record => record.kind))];
 const personKinds = [...new Set(people.map(person => person.group))];
-const recordCounts = new Map(episodes.map(episode => [episode.number, records.filter(record => record.episode === episode.number)]));
+const recordsByEpisode = new Map(episodes.map(episode => [episode.number, []]));
+const recordsByPerson = new Map(people.map(person => [person.id, []]));
+for (const record of records) {
+  recordsByEpisode.get(record.episode).push(record);
+  for (const id of new Set(record.people)) recordsByPerson.get(id).push(record);
+}
 const parameters = new URLSearchParams(location.search);
 let mode = Object.hasOwn(tabs, parameters.get("view")) ? parameters.get("view") : "events";
 let player;
@@ -155,7 +160,7 @@ function personCard(person) {
     refs.append(row);
   }
   sources.append(refs);
-  const related = records.filter(record => record.people.includes(person.id));
+  const related = recordsByPerson.get(person.id);
   if (related.length) {
     const history = node("details");
     history.append(node("summary", `${format.format(related.length)} مدخل مرتبط`));
@@ -178,7 +183,7 @@ function personCard(person) {
 function episodeCard(episode) {
   const card = node("article", "", "catalog-card");
   card.id = "episode-" + episode.number;
-  const topics = recordCounts.get(episode.number);
+  const topics = recordsByEpisode.get(episode.number);
   card.append(node("span", `${format.format(topics.length)} مدخل · ${episode.duration} رونوشت`, "meta"),
     node("h3", episode.title), link("صفحهٔ قسمت پادکست", episode.url));
   const list = node("ul");
@@ -206,23 +211,39 @@ function episodeCard(episode) {
   return card;
 }
 
+const searchTexts = new WeakMap();
+function searchText(item) {
+  if (!searchTexts.has(item)) {
+    let text;
+    if (mode === "people") {
+      text = [item.name, item.description, ...item.aliases].join(" ");
+    } else if (mode === "episodes") {
+      text = item.title + recordsByEpisode.get(item.number).map(record => record.title).join(" ");
+    } else {
+      text = [item.title, item.description, item.period, solarDates.text(item.period), item.account, item.comparison?.text,
+        ...(episodeDetails[item.id] || []), ...item.people.map(id => byPerson.get(id).name)].join(" ");
+    }
+    searchTexts.set(item, normalized(text));
+  }
+  return searchTexts.get(item);
+}
+
 function render() {
   player?.pause();
   const episode = Number(episodeSelect.value);
   const kind = kindSelect.value;
   const words = input.value.trim().split(/\s+/).map(normalized).filter(Boolean);
-  const includes = value => words.every(word => normalized(value).includes(word));
+  const includes = item => words.every(word => searchText(item).includes(word));
   let cards;
   if (mode === "people") {
     cards = people.filter(person => (!kind || person.group === kind)
       && (!episode || person.refs.some(ref => ref.episode === episode))
-      && includes([person.name, person.description, ...person.aliases].join(" "))).map(personCard);
+      && includes(person)).map(personCard);
   } else if (mode === "episodes") {
-    cards = episodes.filter(item => includes(item.title + recordCounts.get(item.number).map(record => record.title).join(" "))).map(episodeCard);
+    cards = episodes.filter(includes).map(episodeCard);
   } else {
     cards = records.filter(record => (!kind || record.kind === kind) && (!episode || episode === record.episode)
-      && includes([record.title, record.description, record.period, solarDates.text(record.period), record.account,record.comparison?.text,
-        ...(episodeDetails[record.id] || []), ...record.people.map(id => byPerson.get(id).name)].join(" "))).map(eventCard);
+      && includes(record)).map(eventCard);
   }
   count.textContent = `${format.format(cards.length)} نتیجه`;
   results.replaceChildren(...(cards.length ? cards : [node("p", "نتیجه‌ای با این جست‌وجو و فیلترها پیدا نشد.")]));

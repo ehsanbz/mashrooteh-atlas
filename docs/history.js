@@ -85,29 +85,96 @@
 
   const storyNav = get("story-navigation");
   const story = get("story-chapter");
-  function chapterAt(id) {
-    const [key,title,period,paragraphs,refs] = chapters.find(chapter => chapter[0] === id) || chapters[0];
-    for (const tab of storyNav.children) tab.setAttribute("aria-pressed", String(tab.dataset.chapter === key));
-    story.replaceChildren(el("p",period,"meta"), el("h3",title), ...paragraphs.map(text => el("p",text)),
-      el("h4","اسناد و پژوهش‌های این فصل"), citationList(refs));
-    const controls = el("div", "", "story-controls");
-    const index = chapters.findIndex(chapter => chapter[0] === key);
-    if (index > 0) controls.append(button("فصل پیشین", () => selectChapter(chapters[index-1][0]), "history-chip"));
-    if (index < chapters.length-1) controls.append(button("فصل بعد", () => selectChapter(chapters[index+1][0]), "history-chip"));
-    story.append(controls);
+  const halls = {
+    roots: [
+      "چه کسی می‌توانست جلوی تصمیم شاه را بگیرد؟",
+      "برای فهمیدن ماجرای قند، چند سال به عقب برگردیم. ناصرالدین‌شاه امتیاز خرید و فروش تنباکو را به یک شرکت خارجی واگذار کرد. از کشتزار تا بازار، کسانی که از تنباکو نان می‌خوردند با تصمیمی روبه‌رو شدند که در آن سهمی نداشتند.",
+      "بازرگانان و روحانیان در چند شهر به اعتراض برخاستند. تحریم مصرف تنباکو به لغو امتیاز انجامید. اما اگر فردا حاکمی دوباره خودسرانه تصمیم می‌گرفت، مردم کجا می‌توانستند شکایت کنند؟",
+      "طباطبایی", "سید محمد طباطبایی", "یکی از روحانیانی که سال‌ها بعد در تهران خواستار تأسیس عدالتخانه شد."
+    ],
+    assembly: [
+      "چرا معترضان از عدالتخانه به مجلس رسیدند؟",
+      "در آذر ۱۲۸۴، حاکم تهران دو تاجر را به اتهام گران‌فروشی قند به فلک بست. بازار تعطیل شد. گروهی از معترضان در شاه‌عبدالعظیم بست نشستند و با وعدهٔ تأسیس عدالتخانه به تهران برگشتند.",
+      "ماه‌ها گذشت و وعده عملی نشد. در تابستان ۱۲۸۵، گروهی از علما راهی قم شدند و هزاران نفر در سفارت بریتانیا بست نشستند. حالا معترضان مجلسی می‌خواستند که نمایندگان مردم در آن قانون بگذارند. مظفرالدین‌شاه در مرداد فرمان تشکیل مجلس را صادر کرد.",
+      "مظفرالدین‌شاه", "مظفرالدین‌شاه قاجار", "فرمان تشکیل مجلس را امضا کرد. حدود دو ماه بعد، نخستین مجلس شورای ملی گشایش یافت."
+    ],
+    first: [
+      "اگر شاه با مجلس مخالفت می‌کرد، حرف آخر را چه کسی می‌زد؟",
+      "نمایندگان مجلس اول می‌خواستند بدانند دولت از کجا پول می‌آورد و آن را کجا خرج می‌کند. قانون اساسی برای گرفتن وام و واگذاری امتیاز به مجلس حق تصمیم‌گیری داد. با روی کار آمدن محمدعلی‌شاه، حدود همین اختیار محل کشمکش شد.",
+      "بیرون مجلس هم روزنامه‌ها و انجمن‌ها دربارهٔ حقوق مردم و قدرت شاه بحث می‌کردند. متمم قانون اساسی در ۱۲۸۶ به امضا رسید، اما نزاع ادامه یافت. در دوم تیر ۱۲۸۷، به فرمان شاه، قزاقان مجلس را به توپ بستند.",
+      "habl", "روزنامهٔ حبل‌المتین، شمارهٔ ۲۲۷", "چهار ماه پیش از حمله به مجلس منتشر شد. در سربرگ، بهای اشتراک داخل و خارج ایران را پیدا کنید."
+    ],
+    resistance: [
+      "وقتی مجلس بسته شد، مشروطه کجا زنده ماند؟",
+      "در تهران شماری از مشروطه‌خواهان بازداشت یا کشته شدند. در تبریز، ستارخان و باقرخان و همراهانشان مقاومت کردند. با بسته شدن راه‌های شهر، تهیهٔ نان هم به بخشی از مبارزهٔ روزانهٔ مردم تبدیل شد.",
+      "در گیلان و اصفهان نیز مخالفان شاه قدرت گرفتند. نیروهای گیلان از شمال و بختیاری‌ها از جنوب به سوی پایتخت رفتند. در تیر ۱۲۸۸ تهران را گرفتند و محمدعلی‌شاه از سلطنت برکنار شد. مجلس دوباره می‌توانست تشکیل شود. اما خزانهٔ دولت در چه وضعی بود؟",
+      "باقرخان", "ستارخان و باقرخان", "دو چهرهٔ مقاومت تبریز. هم‌زمان، راه بازگشت مجلس از رشت و اصفهان به تهران می‌رسید."
+    ],
+    second: [
+      "آیا مجلس می‌توانست اختیار خزانه را به دست بگیرد؟",
+      "مجلس دوم برای سامان دادن به درآمد دولت به استخدام مورگان شوستر، کارشناس آمریکایی، رأی داد. تلاش او برای وصول مالیات و اجرای تصمیم‌های مالی دولت به تعارض با منافع روسیه انجامید.",
+      "در ۱۲۹۰ روسیه با اولتیماتوم خواستار برکناری شوستر شد. مجلس نپذیرفت. زیر فشار پیشروی نیروهای روس، دولت مجلس را منحل کرد. پنج سال پس از فرمان مشروطه، حق نظارت بر خزانه در قانون مانده بود، اما نمایندگان دیگر جایی برای اعمال آن نداشتند.",
+      "laws", "قانون اساسی ۱۲۸۵، اصل ۲۵", "در ترجمهٔ ادوارد براون، اصل ۲۵ را بخوانید. برای گرفتن وام داخلی یا خارجی، دولت به تصویب چه نهادی نیاز داشت؟"
+    ]
+  };
+  story.tabIndex = -1;
+  function showHall() {
+    const index = chapters.findIndex(([id]) => location.hash === "#hall-" + id);
+    if (index < 0 && story.childElementCount) return;
+    const i = Math.max(0, index);
+    const [key,,period,paragraphs,refs] = chapters[i];
+    const [question,start,end,object,title,note] = halls[key];
+    for (const tab of storyNav.children) {
+      if (tab.dataset.chapter === key) tab.setAttribute("aria-current","step");
+      else tab.removeAttribute("aria-current");
+    }
+    const panel = el("div","","hall-panel");
+    const text = el("div");
+    text.append(el("p", "تالار " + number(i+1) + " از " + number(chapters.length) + " · " + period,"meta"),
+      el("h3",question), el("p",start), el("p",end));
+    const exhibit = el("figure","","exhibit");
+    const photo = portraitPhotos[object];
+    const image = photo?.image || sources[object][4];
+    if (image) {
+      const zoom = link("",image);
+      const img = el("img");
+      img.src = image;
+      img.alt = title;
+      zoom.append(img);
+      exhibit.append(zoom);
+    }
+    const caption = el("figcaption");
+    caption.append(el("strong",title),el("p",note),link(photo ? "منبع تصویر" : "مشاهدهٔ سند",photo?.source || sources[object][1]));
+    exhibit.append(caption);
+    panel.append(text,exhibit);
+    const more = el("details");
+    more.append(el("summary","شرح بیشتر و منابع این تالار"),...paragraphs.map(p => el("p",p)),
+      citationList([...refs,"revolution",...(object === "laws" ? ["laws"] : [])]));
+    const controls = el("div","","story-controls");
+    const next = chapters[i+1];
+    const onward = next ? link("تالار بعد · " + next[1],"#hall-" + next[0]) : link("مرور رویدادها روی نوار زمان","#timeline");
+    onward.className = "action";
+    controls.append(onward);
+    controls.append(i ? link("تالار پیشین","#hall-" + chapters[i-1][0]) : link("بازگشت به ورودی","#story"));
+    if (!next) controls.append(link("از آغاز","#hall-roots"));
+    story.replaceChildren(panel,more,controls);
+    if (index >= 0) {
+      story.focus({preventScroll:true});
+      story.scrollIntoView();
+    }
   }
-
-  function selectChapter(id) {
-    chapterAt(id);
-    storyNav.querySelector(`[data-chapter="${id}"]`).focus({preventScroll:true});
-  }
-
-  for (const [id,title] of chapters) {
-    const item = button(title, () => chapterAt(id), "history-chip");
+  for (const [i,[id,title]] of chapters.entries()) {
+    const item = link(number(i+1) + " · " + title, "#hall-" + id);
     item.dataset.chapter = id;
     storyNav.append(item);
   }
-  chapterAt(chapters[0][0]);
+  window.addEventListener("hashchange",showHall);
+  for (const anchor of document.querySelectorAll('a[href^="#hall-"]')) {
+    anchor.addEventListener("click", () => {
+      if (anchor.hash === location.hash) showHall();
+    });
+  }
+  showHall();
 
   const sourceCards = get("source-cards");
   for (const [name,url,kind,description,preview] of Object.values(sources).filter(source => source[2])) {
@@ -140,6 +207,7 @@
     if (!person.birth && !person.death) return "";
     return `تولد ${person.birth?.label || "نامشخص"} · مرگ ${person.death?.label || "ثبت نشده"}`;
   }
+  const timeSearchTexts = new WeakMap();
   function searchKey(text) {
     return solarDates.ascii(text).normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[^\p{L}\p{N}]+/gu,"");
   }
@@ -222,12 +290,22 @@
     }
     ticks.append(axisLabel,scale);
     const query = timeSearch.value.trim().split(/\s+/).map(searchKey).filter(Boolean);
-    const matches = text => query.every(word => searchKey(text).includes(word));
+    function matches(item) {
+      if (!query.length) return true;
+      if (!timeSearchTexts.has(item)) {
+        const text = timeMode === "events"
+          ? [item.title,item.place,item.span.label,item.description].filter(Boolean).join(" ")
+          : [item.name,item.group,lifeLine(item),...(item.aliases || [])].join(" ");
+        timeSearchTexts.set(item, searchKey(text));
+      }
+      const key = timeSearchTexts.get(item);
+      return query.every(word => key.includes(word));
+    }
     const entries = timeMode === "events"
       ? dates.filter(item => item.span.end >= first && item.span.start <= last + 0.999 &&
-        matches([item.title,item.place,item.span.label,item.description].filter(Boolean).join(" ")))
+        matches(item))
         .sort((a,b) => a.span.start-b.span.start)
-      : knownLives.filter(item => matches([item.name,item.group,lifeLine(item),...(item.aliases || [])].join(" ")))
+      : knownLives.filter(matches)
         .sort((a,b) => a.birth.start-b.birth.start || a.name.localeCompare(b.name,"fa"));
     const rows = entries.map(item => {
       const row = button("",() => showTime(item),"time-row");

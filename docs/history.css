@@ -12,3 +12,16 @@
 @media(min-width:526px){.orbit.dense-links .orbit-node{width:clamp(4.4rem,15%,6rem);font-size:.83rem}}
 .person-actions{display:grid;justify-items:start;gap:.45rem;margin:.75rem 0 1rem}.person-actions :is(a,button){min-height:2rem;max-width:100%;padding:.08rem 0;text-align:start;overflow-wrap:anywhere;line-height:1.75}.person-actions a{display:block}
 .record-comparison{background:#f4ead8;border-inline-start:3px solid #9a6d36;padding:.65rem .85rem;margin:.85rem 0}.record-comparison h4{margin:0;color:var(--red);font-size:.94rem}
+.hero .archive img{height:auto;aspect-ratio:auto;filter:none}
+.chapter-nav a{padding:.5rem .75rem;text-decoration:none;border-bottom:2px solid var(--rule)}
+.chapter-nav a[aria-current],.chapter-nav a:hover{background:var(--green);color:white;border-color:var(--gold)}
+.hall-panel{display:grid;grid-template-columns: minmax(0,2.4fr) minmax(13rem,1fr);gap:clamp(1rem,4vw,4rem);line-height:2.1}
+.hall-panel h3{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.55;margin:.5rem 0;color:var(--green)}
+.exhibit{margin:0;padding:1rem;background:#efe7d5;align-self:start;border:1px solid var(--rule);font-size:.92rem;line-height:1.8}
+.exhibit img{display:block;width:100%;height:13rem;object-fit:contain;margin-bottom:.75rem}
+.exhibit p{margin:.35rem 0}
+.story-chapter{scroll-margin-top:1rem}
+.story-chapter details{margin-top:1rem;border-block:1px solid var(--rule);padding:.75rem 0;line-height:2}
+.story-chapter summary{cursor:pointer;color:var(--green);font-weight:bold}
+.story-chapter .story-controls{align-items:center;gap:1.3rem}
+@media(max-width:740px){.hall-panel{grid-template-columns:1fr}.chapter-nav a{font-size:.86rem}.exhibit img{height:10rem}}
