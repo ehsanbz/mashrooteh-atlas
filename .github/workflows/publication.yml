@@ -1,0 +1,12 @@
+name: Publication checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 catalog/build_index.py --check
+      - run: python3 catalog/check_public.py
+      - run: for file in docs/*.js; do node --check "$file" || exit 1; done
